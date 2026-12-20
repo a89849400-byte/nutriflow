@@ -131,6 +131,10 @@ export default function Calculator() {
     setValue('adjustmentPercent', GOAL_MAP[next].range.default, { shouldValidate: true })
   }
 
+  const scrollCardTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   const goNext = async () => {
     const fields = STEP_FIELDS[step]
     const valid = await trigger(fields as (keyof CalculatorFormValues)[])
@@ -140,17 +144,20 @@ export default function Calculator() {
     }
     setDirection(1)
     setStep((s) => Math.min(STEPS.length - 1, s + 1))
+    scrollCardTop()
   }
 
   const goBack = () => {
     setDirection(-1)
     setStep((s) => Math.max(0, s - 1))
+    scrollCardTop()
   }
 
   const jumpTo = (target: number) => {
     if (target >= step) return
     setDirection(-1)
     setStep(target)
+    scrollCardTop()
   }
 
   const preview = useMemo(() => {
@@ -543,12 +550,12 @@ export default function Calculator() {
             </GlassButton>
 
             {step < STEPS.length - 1 ? (
-              <GlassButton variant="primary" size="lg" onClick={goNext}>
+              <GlassButton key="btn-continue" type="button" variant="primary" size="lg" onClick={goNext}>
                 Continue
                 <ArrowRight />
               </GlassButton>
             ) : (
-              <GlassButton type="submit" variant="primary" size="lg" loading={isSubmitting}>
+              <GlassButton key="btn-submit" type="submit" variant="primary" size="lg" loading={isSubmitting}>
                 <Sparkles />
                 Calculate my plan
               </GlassButton>
